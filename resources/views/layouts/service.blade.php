@@ -252,7 +252,6 @@
   <link rel="stylesheet" href="{{ \App\Support\PublicCss::href('css/service-hero-unified.css') }}">
 @endif
 @include('partials.clarity')
-@include('partials.wapp')
 @stack('head')
 </head>
 @php
@@ -305,6 +304,7 @@
 <script src="/js/theme-law-firm-seo.js?v={{ @filemtime(public_path('js/theme-law-firm-seo.js')) ?: time() }}" defer></script>
 @endif
 @include('partials.recaptcha-script')
+@include('partials.wapp')
 @stack('scripts')
 </body>
 </html>

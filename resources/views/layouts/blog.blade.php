@@ -62,7 +62,6 @@
 <link rel="stylesheet" href="{{ \App\Support\PublicCss::href('css/service-page-extra.css') }}">
 <link rel="stylesheet" href="{{ \App\Support\PublicCss::href('css/blog.css') }}">
 @include('partials.clarity')
-@include('partials.wapp')
 @stack('head')
 </head>
 <body class="page-service page-blog">
@@ -72,6 +71,7 @@
 @include('home.partials.footer')
 <script src="{{ asset('js/home.js') }}?v={{ @filemtime(public_path('js/home.js')) ?: time() }}" defer></script>
 @include('partials.recaptcha-script')
+@include('partials.wapp')
 @stack('scripts')
 </body>
 </html>

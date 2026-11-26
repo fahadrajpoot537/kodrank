@@ -71,7 +71,6 @@
 <link rel="stylesheet" href="{{ \App\Support\PublicCss::href('css/page-industries.css') }}" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="{{ \App\Support\PublicCss::href('css/page-industries.css') }}"></noscript>
 @include('partials.clarity')
-@include('partials.wapp')
 @stack('head')
 </head>
 @php $bodyClassAttr = $bodyClass !== '' ? ' class="'.e($bodyClass).'"' : ''; @endphp
@@ -79,6 +78,7 @@
 @yield('content')
 <script src="{{ asset('js/home.js') }}?v={{ @filemtime(public_path('js/home.js')) ?: time() }}" defer></script>
 @include('partials.recaptcha-script')
+@include('partials.wapp')
 @stack('scripts')
 </body>
 </html>
