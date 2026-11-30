@@ -1431,6 +1431,8 @@
 
     const isMonthlyPhone = (root) => {
       if (!document.body.classList.contains('page-monthly') || !root || !root.closest('.mk')) return false;
+      // Pricing keeps the swipe-up stack on phones. The other monthly grids stay flat.
+      if (root.classList.contains('mk-cards-3') || (root.closest && root.closest('.mk-pricing'))) return false;
       try {
         return window.matchMedia('(max-width: 760px)').matches;
       } catch (e) {

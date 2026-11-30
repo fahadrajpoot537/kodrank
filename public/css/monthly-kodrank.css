@@ -850,6 +850,11 @@ body.page-monthly .mk-form button[type="submit"]{
   body.page-monthly .mk-pricing .mk-cards-3{
     display:grid !important;grid-template-columns:1fr !important;gap:12px;margin-top:20px;
   }
+  body.page-monthly .mk-pricing .mk-cards-3.page-svc-stack{
+    display:block !important;grid-template-columns:none !important;gap:0 !important;overflow:visible !important;
+  }
+  body.page-monthly .mk-pricing.has-page-svc-stack,
+  body.page-monthly .mk-pricing.has-page-svc-stack .mk-wrap{overflow:visible !important}
   body.page-monthly .mk-plan{
     display:grid;grid-template-columns:1fr auto;align-items:center;
     padding:16px;border-radius:12px;background:#fff;border:1px solid var(--line);box-shadow:none;
