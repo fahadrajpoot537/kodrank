@@ -4,7 +4,16 @@
     <div>
       @if(!empty($d['eyebrow']))<span class="mk-pill">{{ $d['eyebrow'] }}</span>@endif
       <h2 class="mk-h">{{ $d['title'] ?? '' }}</h2>
-      @if(!empty($d['body']))<p class="mk-copy">{{ $d['body'] }}</p>@endif
+      @if(!empty($d['body']))
+        @php
+          $mkBody = e($d['body']);
+          $mkMark = e('you pay once, then watch the results drain away.');
+          if (str_contains($mkBody, $mkMark)) {
+              $mkBody = str_replace($mkMark, '<b class="mk-hit">'.$mkMark.'</b>', $mkBody);
+          }
+        @endphp
+        <p class="mk-copy">{!! $mkBody !!}</p>
+      @endif
       @if(!empty($d['body_2']))<p class="mk-copy">{{ $d['body_2'] }}</p>@endif
     </div>
     <div class="mk-card">

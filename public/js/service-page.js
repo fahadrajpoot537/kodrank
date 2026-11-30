@@ -1429,6 +1429,15 @@
       }
     };
 
+    const isMonthlyPhone = (root) => {
+      if (!document.body.classList.contains('page-monthly') || !root || !root.closest('.mk')) return false;
+      try {
+        return window.matchMedia('(max-width: 760px)').matches;
+      } catch (e) {
+        return (window.innerWidth || 0) <= 760;
+      }
+    };
+
     roots.forEach((root) => {
       if (root.dataset.spStackReady === '1') return;
       root.dataset.spStackReady = '1';
@@ -1440,8 +1449,8 @@
         el.setAttribute('aria-hidden', 'true');
       });
 
-      // Theme-html desktop: leave original DOM untouched (no wrappers)
-      if (isThm && isDesktop()) {
+      // Desktop, and the monthly phone sheet, stay a flat grid
+      if (isThm && (isDesktop() || isMonthlyPhone(root))) {
         stacks.push({
           root: root,
           items: [],
@@ -1638,7 +1647,7 @@
 
     const relayout = (stack) => {
       if (stack.themeHtml || stack.root.hasAttribute('data-thm-stack')) {
-        if (isDesktop()) {
+        if (isDesktop() || isMonthlyPhone(stack.root)) {
           deactivateThemeHtmlDesktop(stack);
           return;
         }
@@ -2395,7 +2404,8 @@
         return '(max-width: 980px)';
       }
       if (track.closest('.monthly-theme-page') || document.body.classList.contains('page-monthly')) {
-        return '(max-width: 980px)';
+        if (track.classList.contains('mk-cards-5')) return '(max-width: 980px)';
+        return '(min-width: 761px) and (max-width: 980px)';
       }
       if (document.body.classList.contains('page-shopify')) {
         return '(max-width: 900px)';
@@ -2605,14 +2615,29 @@
         }
       }
 
+      const reviewPhone = () =>
+        document.body.classList.contains('page-monthly') &&
+        track.classList.contains('mk-cards-5') &&
+        window.matchMedia('(max-width: 760px)').matches;
+
       const syncNav = () => {
-        // Prev/next arrows removed — dots-only carousel UX
+        if (reviewPhone()) {
+          navWrap.hidden = false;
+          navWrap.removeAttribute('hidden');
+          navWrap.style.setProperty('display', 'contents', 'important');
+          return;
+        }
         navWrap.hidden = true;
         navWrap.style.display = 'none';
       };
 
       const syncDots = () => {
         if (!dotsWrap) return;
+        if (reviewPhone()) {
+          dotsWrap.hidden = true;
+          dotsWrap.style.setProperty('display', 'none', 'important');
+          return;
+        }
         let show = isMobile(track);
         // If CSS already made this a horizontal strip, keep dots visible
         if (!show && track.scrollWidth > track.clientWidth + 8) show = true;
@@ -2700,7 +2725,7 @@
         stop();
         if (!isMobile(track) || reduce) return;
         // Process strips: swipe only — no autoplay
-        if (track.hasAttribute('data-thm-swipe-only')) return;
+        if (track.hasAttribute('data-thm-swipe-only') || reviewPhone()) return;
         timer = setInterval(next, AUTO_MS);
       };
 

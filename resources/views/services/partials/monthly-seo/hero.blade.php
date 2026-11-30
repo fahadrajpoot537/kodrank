@@ -8,7 +8,12 @@
     <div class="mk-hero-grid">
       <div>
         <span class="mk-eyebrow"><i></i> {{ $d['eyebrow'] ?? '' }} @if(!empty($d['eyebrow_accent']))<b>| {{ $d['eyebrow_accent'] }}</b>@endif</span>
-        <h1>@if(!empty($d['title_html'])){!! $d['title_html'] !!}@else{{ $d['title'] ?? '' }}@endif</h1>
+        @php
+          $mkTitle = (string) ($d['title_html'] ?? '');
+          if ($mkTitle === '') $mkTitle = e($d['title'] ?? '');
+          else $mkTitle = preg_replace('/<br\s*\/?>/i', '<span class="mk-br"></span>', $mkTitle);
+        @endphp
+        <h1>{!! $mkTitle !!}</h1>
         @if(!empty($d['lede']))<p class="mk-lede">{{ $d['lede'] }}</p>@endif
         <div class="mk-actions">
           @if(!empty($d['cta_text']))

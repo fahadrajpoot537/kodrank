@@ -14,7 +14,7 @@
             <span class="mk-stars">{{ $item['stars'] ?? '' }}</span>
           </div>
           <p>“{{ $item['quote'] ?? '' }}”</p>
-          <div class="mk-who"><span class="mk-av">{{ $item['initials'] ?? '' }}</span> {{ $item['name'] ?? '' }}</div>
+          <div class="mk-who"><span class="mk-av">{{ $item['initials'] ?? '' }}</span><span><b>{{ $item['name'] ?? '' }}</b>@if(!empty($item['role']))<span class="mk-role">{{ $item['role'] }}</span>@endif</span></div>
         </article>
       @endforeach
     </div>

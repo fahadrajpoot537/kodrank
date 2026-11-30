@@ -30,12 +30,12 @@
           @endif
           <div class="form-field">
             <label for="mk-name">{{ $fields['name_label'] ?? 'Full name' }}</label>
-            <input type="text" id="mk-name" name="name" value="{{ old('name') }}" placeholder="{{ $fields['name_placeholder'] ?? '' }}" required>
+            <input type="text" id="mk-name" name="name" value="{{ old('name') }}" placeholder="{{ ($fields['name_placeholder'] ?? '') !== '' ? $fields['name_placeholder'] : ($fields['name_label'] ?? 'Full name') }}" required>
             @error('name')<span class="field-err">{{ $message }}</span>@enderror
           </div>
           <div class="form-field">
             <label for="mk-email">{{ $fields['email_label'] ?? 'Work email' }}</label>
-            <input type="email" id="mk-email" name="email" value="{{ old('email') }}" placeholder="{{ $fields['email_placeholder'] ?? '' }}" required>
+            <input type="email" id="mk-email" name="email" value="{{ old('email') }}" placeholder="{{ ($fields['email_placeholder'] ?? '') !== '' ? $fields['email_placeholder'] : ($fields['email_label'] ?? 'Work email') }}" required>
             @error('email')<span class="field-err">{{ $message }}</span>@enderror
           </div>
           <div class="form-field">
@@ -60,7 +60,7 @@
           @endif
           <div class="form-field">
             <label for="mk-msg">{{ $fields['message_label'] ?? 'Anything else we should know?' }}</label>
-            <textarea id="mk-msg" name="message" rows="3" placeholder="{{ $fields['message_placeholder'] ?? '' }}" required>{{ old('message') }}</textarea>
+            <textarea id="mk-msg" name="message" rows="3" placeholder="{{ ($fields['message_placeholder'] ?? '') !== '' ? $fields['message_placeholder'] : ($fields['message_label'] ?? 'Anything else we should know?') }}" required>{{ old('message') }}</textarea>
             @error('message')<span class="field-err">{{ $message }}</span>@enderror
           </div>
           @include('partials.recaptcha')

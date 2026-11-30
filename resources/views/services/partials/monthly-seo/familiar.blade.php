@@ -3,7 +3,7 @@
   <div class="mk-wrap">
     <div class="mk-center">
       @if(!empty($d['eyebrow']))<span class="mk-pill">{{ $d['eyebrow'] }}</span>@endif
-      <h2 class="mk-h">{!! $d['title'] ?? '' !!}</h2>
+      <h2 class="mk-h">{!! preg_replace('/<br\s*\/?>/i', '<span class="mk-br"></span>', (string) ($d['title'] ?? '')) !!}</h2>
       @if(!empty($d['lede']))<p class="mk-lede">{{ $d['lede'] }}</p>@endif
     </div>
     <div class="mk-cards-4">

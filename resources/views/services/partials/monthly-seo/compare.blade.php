@@ -3,7 +3,12 @@
   <div class="mk-wrap">
     <div class="mk-center">
       @if(!empty($d['eyebrow']))<span class="mk-pill">{{ $d['eyebrow'] }}</span>@endif
-      <h2 class="mk-h">@if(!empty($d['title_html'])){!! $d['title_html'] !!}@else{{ $d['title'] ?? '' }}@endif</h2>
+      @php
+        $mkTitle = (string) ($d['title_html'] ?? '');
+        if ($mkTitle === '') $mkTitle = e($d['title'] ?? '');
+        else $mkTitle = preg_replace('/<br\s*\/?>/i', '<span class="mk-br"></span>', $mkTitle);
+      @endphp
+      <h2 class="mk-h">{!! $mkTitle !!}</h2>
     </div>
     <div class="mk-cmp-grid">
       <div class="mk-cmp">
