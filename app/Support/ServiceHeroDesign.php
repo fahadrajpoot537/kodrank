@@ -21,7 +21,6 @@ final class ServiceHeroDesign
             'technical-seo-services',
             'aeo-services',
             'geo-services',
-            'monthly-seo-services',
             'saas-seo-services',
             'b2b-seo-services',
             'ecommerce-seo-services',

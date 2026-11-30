@@ -17,10 +17,20 @@
           return $blank;
       }
 
+      function admin_is_video_field_key(string $key): bool
+      {
+          $k = strtolower($key);
+          if (str_contains($k, 'poster') || str_ends_with($k, '_label') || str_ends_with($k, '_alt')) {
+              return false;
+          }
+
+          return $k === 'video_url' || (bool) preg_match('/(^|_)video(_|$)/', $k);
+      }
+
       function admin_is_image_field_key(string $key): bool
       {
           $k = strtolower($key);
-          if (str_ends_with($k, '_alt') || str_ends_with($k, '_position') || str_ends_with($k, '_note') || str_contains($k, 'aria')) {
+          if (admin_is_video_field_key($k) || str_ends_with($k, '_alt') || str_ends_with($k, '_label') || str_ends_with($k, '_position') || str_ends_with($k, '_note') || str_contains($k, 'aria')) {
               return false;
           }
 
@@ -87,6 +97,8 @@
                   'link_url' => 'Link',
                   'num' => 'Number',
                   'label' => 'Label',
+                  'video_url' => 'Video',
+                  'video_poster' => 'Poster image',
                   'quote' => 'Quote',
                   'name' => 'Name',
                   'role' => 'Role',
@@ -163,13 +175,27 @@
                       $html .= '</div>';
                   }
               } else {
-                  $isImage = admin_is_image_field_key((string) $key);
+                  $isVideo = admin_is_video_field_key((string) $key);
+                  $isImage = ! $isVideo && admin_is_image_field_key((string) $key);
                   $shown = is_string($value) ? html_entity_decode($value, ENT_QUOTES | ENT_HTML5, 'UTF-8') : (string) $value;
                   $isHtmlCopy = is_string($value) && str_ends_with((string) $key, '_html');
                   $isLong = is_string($value) && (strlen($shown) > 120 || str_contains($shown, "\n") || str_contains($shown, '<') || $isHtmlCopy);
-                  $html .= '<div class="field'.($isImage ? ' field-image' : '').'"><label>'.e($label).'</label>';
+                  $html .= '<div class="field'.($isImage || $isVideo ? ' field-image' : '').'"><label>'.e($label).'</label>';
 
-                  if ($isImage) {
+                  if ($isVideo) {
+                      $url = admin_image_public_url((string) $value);
+                      $uploadName = admin_upload_input_name($nameBase);
+                      $isFile = is_string($value) && preg_match('~\.(mp4|webm|ogg|ogv)(\?.*)?$~i', (string) $value);
+                      if ($url && $isFile) {
+                          $html .= '<div class="admin-img-preview" style="margin:0 0 10px">';
+                          $html .= '<video src="'.e($url).'" controls preload="metadata" style="width:240px;max-width:100%;border-radius:10px;background:#0A1A22"></video>';
+                          $html .= '</div>';
+                      }
+                      $html .= '<input type="text" name="'.e($nameBase).'" value="'.e($shown).'" placeholder="YouTube or Vimeo link, or leave blank and upload">';
+                      $html .= '<label class="admin-hint" style="display:block;margin:8px 0 4px">Or upload a video</label>';
+                      $html .= '<input type="file" name="'.e($uploadName).'" accept="video/mp4,video/webm,video/ogg,.mp4,.webm,.ogg,.ogv">';
+                      $html .= '<p class="admin-hint">MP4, WebM, or OGG. Upload replaces the link above after Save. Max 50MB. Poster image is the image field below.</p>';
+                  } elseif ($isImage) {
                       $url = admin_image_public_url((string) $value);
                       $uploadName = admin_upload_input_name($nameBase);
                       if ($url) {
@@ -185,7 +211,7 @@
                       $rows = (string) $key === 'html' ? 24 : ($isHtmlCopy ? 3 : 4);
                       $html .= '<textarea name="'.e($nameBase).'" rows="'.$rows.'">'.e($shown).'</textarea>';
                       if ($isHtmlCopy && str_contains($shown, '<span')) {
-                          $html .= '<p class="admin-hint">Orange words sit inside &lt;span class="hl"&gt;...&lt;/span&gt;. Keep that tag if you want the highlight.</p>';
+                          $html .= '<p class="admin-hint">Highlighted words sit inside the span tag already in this field. Keep that tag if you want the highlight.</p>';
                       }
                   } else {
                       $html .= '<input type="text" name="'.e($nameBase).'" value="'.e($shown).'">';

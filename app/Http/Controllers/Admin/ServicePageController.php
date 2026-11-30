@@ -14,6 +14,7 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class ServicePageController extends Controller
@@ -422,9 +423,17 @@ class ServicePageController extends Controller
     {
         foreach ($uploads as $key => $value) {
             if ($value instanceof UploadedFile) {
-                if ($value->isValid()) {
-                    $data[$key] = $this->storeSectionImage($value, $page);
+                if (! $value->isValid()) {
+                    if (in_array($value->getError(), [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true)) {
+                        throw ValidationException::withMessages([
+                            'uploads' => 'That file is larger than the server allows ('.ini_get('upload_max_filesize').').',
+                        ]);
+                    }
+                    continue;
                 }
+                $data[$key] = $this->isVideoFieldKey((string) $key)
+                    ? $this->storeSectionVideo($value, $page)
+                    : $this->storeSectionImage($value, $page);
                 continue;
             }
 
@@ -454,6 +463,49 @@ class ServicePageController extends Controller
         Storage::disk('public')->putFileAs($dir, $file, $name);
 
         return 'storage/'.$relative;
+    }
+
+    private function isVideoFieldKey(string $key): bool
+    {
+        $key = strtolower($key);
+        if (str_contains($key, 'poster')) {
+            return false;
+        }
+
+        return $key === 'video_url' || (bool) preg_match('/(^|_)video(_|$)/', $key);
+    }
+
+    private function storeSectionVideo(UploadedFile $file, ServicePage $page): string
+    {
+        $ext = strtolower($file->getClientOriginalExtension() ?: '');
+        if (! in_array($ext, ['mp4', 'webm', 'ogg', 'ogv'], true)) {
+            throw ValidationException::withMessages([
+                'uploads' => 'Upload an MP4, WebM, or OGG video.',
+            ]);
+        }
+
+        $mime = strtolower((string) $file->getMimeType());
+        if ($mime !== '' && ! str_starts_with($mime, 'video/') && $mime !== 'application/octet-stream') {
+            throw ValidationException::withMessages([
+                'uploads' => 'That file is not a video.',
+            ]);
+        }
+
+        if ($file->getSize() !== false && $file->getSize() > 50 * 1024 * 1024) {
+            throw ValidationException::withMessages([
+                'uploads' => 'Video must be 50MB or smaller.',
+            ]);
+        }
+
+        $base = Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME));
+        $base = $base !== '' ? $base : 'video';
+        $dir = 'service-media/'.$page->slug;
+        $name = $base.'-'.Str::lower(Str::random(6)).'.'.$ext;
+
+        Storage::disk('public')->makeDirectory($dir);
+        Storage::disk('public')->putFileAs($dir, $file, $name);
+
+        return 'storage/'.$dir.'/'.$name;
     }
 
     /**

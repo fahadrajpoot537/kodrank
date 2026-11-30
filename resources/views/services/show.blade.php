@@ -21,6 +21,7 @@
         'real-estate-seo' => 're-page',
         'healthcare-seo' => 'hc-page',
         'guest-posting' => 'gp-page',
+        'monthly-seo' => 'mk',
         default => null,
     };
   @endphp
@@ -46,7 +47,7 @@
   @foreach($page->sections as $section)
     @continue($section->key === 'hero')
     @continue(($page->slug ?? '') === 'digital-marketing-services' && $section->key === 'cta')
-    @if($section->key === 'contact')
+    @if($section->key === 'contact' && ($page->slug ?? '') !== 'monthly-seo-services')
       @include('services.partials.shared.related-services', ['page' => $page])
     @endif
     @includeIf($partialBase.$section->key)

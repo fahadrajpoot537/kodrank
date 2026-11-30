@@ -48,6 +48,7 @@ class DatabaseSeeder extends Seeder
         $this->call(NewonePagesSeeder::class);
         // Full theme HTML for ALL service pages (overwrites structured bodies — no missing content)
         $this->call(ThemeHtmlServicesSeeder::class);
+        $this->call(MonthlySeoKodrankSeeder::class);
         $this->call(BlogSeeder::class);
     }
 }

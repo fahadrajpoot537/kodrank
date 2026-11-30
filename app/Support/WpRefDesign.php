@@ -20,7 +20,6 @@ class WpRefDesign
             'technical-seo-services',
             'aeo-services',
             'geo-services',
-            'monthly-seo-services',
             'saas-seo-services',
             'b2b-seo-services',
             // wordpress / ecommerce / shopify SEO: keep pure theme CSS (webdev-ref was hiding cards)
@@ -52,7 +51,6 @@ class WpRefDesign
             'technical-seo-services',
             'aeo-services',
             'geo-services',
-            'monthly-seo-services',
             'saas-seo-services',
             'b2b-seo-services',
             // wordpress / ecommerce / shopify SEO: own CSS (dm-motion carousels hid body cards)

@@ -1241,6 +1241,17 @@
       );
     }
 
+    if (document.body.classList.contains('page-monthly')) {
+      Array.prototype.forEach.call(
+        document.querySelectorAll('.mk-familiar .mk-cards-4, .mk-process .mk-cards-4, .mk-pricing .mk-cards-3'),
+        (grid) => {
+          grid.setAttribute('data-thm-stack', '1');
+          grid.removeAttribute('data-thm-carousel');
+          grid.classList.remove('thm-mobile-carousel');
+        }
+      );
+    }
+
     const roots = document.querySelectorAll(
       '[data-sp-stack], .page-svc-stack, [data-thm-stack]'
     );
@@ -2295,6 +2306,9 @@
           '.page-geo .geo-theme-page .test-grid',
           '.page-monthly .monthly-theme-page #included .svc-grid',
           '.page-monthly .monthly-theme-page #work .tst-grid',
+          '.page-monthly .mk-feature-grid',
+          '.page-monthly .mk-cases',
+          '.page-monthly .mk-reviews .mk-cards-5',
         ].join(', ')
       ),
       (grid) => {
@@ -2352,6 +2366,9 @@
           '.why-mobile-carousel > .grid-cards',
           '.why-mobile-carousel > .tgrid',
           '.why-mobile-carousel > .service-grid',
+          '.why-mobile-carousel > .mk-feature-grid',
+          '.why-mobile-carousel > .mk-cases',
+          '.why-mobile-carousel > .mk-cards-5',
         ].join(', ')
       )
     );

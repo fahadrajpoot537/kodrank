@@ -473,73 +473,7 @@ class ContentTemplates
         }
 
         if ($theme === 'monthly-seo') {
-            return [
-                self::sectionTemplate('hero', 'Hero', 0, [
-                    'eyebrow' => 'Monthly SEO Services',
-                    'title_html' => 'Headline with <span class="pop">accent</span>',
-                    'lede' => '',
-                    'cta_text' => 'Get My Free SEO Plan',
-                    'cta_url' => '#contact',
-                    'note' => 'No lock-in contracts',
-                    'stats' => [['value' => '+187%', 'label' => 'Stat', 'highlight' => true]],
-                ]),
-                self::sectionTemplate('pain', 'Why ongoing SEO wins', 1, [
-                    'eyebrow' => 'Why ongoing SEO wins',
-                    'title' => 'Intro headline',
-                    'paragraphs_html' => [['html' => 'Intro copy.']],
-                    'aside' => ['eyebrow' => 'Every month', 'title' => 'Included', 'items' => ['Item']],
-                    'pain_eyebrow' => 'Sound familiar?',
-                    'pain_title' => 'Pain headline',
-                    'cards' => [['num' => '01', 'title' => 'Issue', 'body' => 'Description']],
-                ]),
-                self::sectionTemplate('included', "What's included", 2, [
-                    'eyebrow' => "What's inside",
-                    'title' => 'Included headline',
-                    'lede' => '',
-                    'cards' => [['title' => 'Service', 'body' => 'Description']],
-                ]),
-                self::sectionTemplate('process', 'The monthly loop', 3, [
-                    'eyebrow' => 'The monthly loop',
-                    'title' => 'Process headline',
-                    'lede' => '',
-                    'steps' => [['num' => '01', 'title' => 'Step', 'body' => 'Description']],
-                ]),
-                self::sectionTemplate('compare', 'The difference', 4, [
-                    'eyebrow' => 'The difference',
-                    'title' => 'Compare headline',
-                    'lede' => '',
-                    'other' => ['title' => 'Typical', 'items' => ['Item']],
-                    'us' => ['tag' => 'KodRank', 'title' => 'Ours', 'items' => ['Item']],
-                ]),
-                self::sectionTemplate('testimonials', 'Client results', 5, [
-                    'eyebrow' => 'Client results',
-                    'title' => 'Testimonials headline',
-                    'items' => [['quote' => '', 'initials' => 'AB', 'name' => 'Name', 'role' => 'Role']],
-                ]),
-                self::sectionTemplate('faq', 'FAQ', 6, [
-                    'eyebrow' => 'Questions',
-                    'title' => 'FAQ headline',
-                    'items' => [['q' => 'Question?', 'a' => 'Answer.']],
-                ]),
-                self::sectionTemplate('contact', 'Contact', 7, [
-                    'eyebrow' => 'Start now',
-                    'title' => 'Contact headline',
-                    'lede' => '',
-                    'points' => ['Point'],
-                    'form_title' => 'Request your plan',
-                    'form_sub' => 'Takes under a minute.',
-                    'fields' => [
-                        'name_label' => 'Full name',
-                        'email_label' => 'Work email',
-                        'website_label' => 'Website URL',
-                        'service_label' => 'Primary goal',
-                        'message_label' => 'Anything else we should know?',
-                    ],
-                    'service_options' => ['Grow organic traffic', 'Generate more leads or sales'],
-                    'default_service' => 'Grow organic traffic',
-                    'submit_text' => 'Send Me My Free Plan',
-                ]),
-            ];
+            return MonthlySeoKodrankContent::templates();
         }
 
         return $base;

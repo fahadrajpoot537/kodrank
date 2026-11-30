@@ -82,19 +82,6 @@ class ThemeHtmlServicesSeeder extends Seeder
                 'delegate' => GeoThemeHtmlSeeder::class,
             ],
             [
-                'slug' => 'monthly-seo-services',
-                'name' => 'Monthly SEO Services',
-                'html' => $t.'/New folder/monthly-seo-services.html',
-                'mediaFrom' => $t.'/New folder',
-                'mediaTo' => 'media/services/monthly-seo',
-                'css' => 'css/theme-monthly-seo.css',
-                'scope' => 'monthly-theme-page',
-                'parentSlug' => 'digital-marketing-services',
-                'sort' => 16,
-                // Handled by MonthlySeoThemeHtmlSeeder (eyebrow skip + page CSS + carousels)
-                'delegate' => MonthlySeoThemeHtmlSeeder::class,
-            ],
-            [
                 'slug' => 'saas-seo-services',
                 'name' => 'SaaS SEO Services',
                 'html' => $t.'/New folder/saas-seo-services-images/saas-seo-services.html',
