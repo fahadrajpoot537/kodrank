@@ -31,9 +31,15 @@
       <div>
         <div class="mk-quote-mark">“</div>
         @if(!empty($d['quote']))<p>{{ $d['quote'] }}</p>@endif
-        @if(!empty($d['rating']))<div class="mk-stars">★ <b>{{ $d['rating'] }}</b></div>@endif
-        @if(!empty($d['name']))<b class="mk-name">{{ $d['name'] }}</b>@endif
-        @if(!empty($d['role']))<div class="mk-role">{{ $d['role'] }}</div>@endif
+        <div class="mk-vid-meta">
+          @if(!empty($d['rating']))
+            <div class="mk-stars"><svg class="mk-star" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6 12.5 7l6 .6-4.5 3.9 1.4 5.8L10 14.8 4.6 17.3 6 11.5 1.5 7.6 7.5 7 10 1.6z"/></svg><b>{{ $d['rating'] }}</b></div>
+          @endif
+          <div class="mk-vid-who">
+            @if(!empty($d['name']))<b class="mk-name">{{ $d['name'] }}</b>@endif
+            @if(!empty($d['role']))<div class="mk-role">{{ $d['role'] }}</div>@endif
+          </div>
+        </div>
       </div>
       <div class="mk-thumb">
         @if($embed !== '')

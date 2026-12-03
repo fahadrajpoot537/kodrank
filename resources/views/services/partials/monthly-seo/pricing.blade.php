@@ -10,8 +10,10 @@
       @foreach($d['plans'] ?? [] as $plan)
         <article class="mk-plan {{ !empty($plan['badge']) ? 'is-hot' : '' }}">
           @if(!empty($plan['badge']))<span class="mk-badge">{{ $plan['badge'] }}</span>@endif
-          <div class="mk-kicker">{{ $plan['name'] ?? '' }}</div>
-          <div class="mk-price">{{ $plan['price'] ?? '' }}@if(!empty($plan['price_suffix']))<small>{{ $plan['price_suffix'] }}</small>@endif</div>
+          <div class="mk-plan-side">
+            <div class="mk-kicker">{{ $plan['name'] ?? '' }}</div>
+            <div class="mk-price">{{ $plan['price'] ?? '' }}@if(!empty($plan['price_suffix']))<small>{{ $plan['price_suffix'] }}</small>@endif</div>
+          </div>
           @if(!empty($plan['summary']))<p class="mk-sum">{{ $plan['summary'] }}</p>@endif
           <ul>
             @foreach($plan['features'] ?? [] as $feature)
