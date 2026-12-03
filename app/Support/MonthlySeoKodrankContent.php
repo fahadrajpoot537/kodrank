@@ -44,7 +44,7 @@ class MonthlySeoKodrankContent
                 'cta_text' => 'Get My Free SEO Plan',
                 'cta_url' => '#contact',
                 'note' => 'No lock-in contracts',
-                'visual_image' => '',
+                'visual_image' => 'images/monthly-seo/hero-dashboard.png',
                 'score_label' => 'Technical SEO Score',
                 'score_value' => '98/100',
                 'dash_title' => 'clientdomain.com · Live GSC & Revenue',

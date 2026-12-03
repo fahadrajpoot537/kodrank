@@ -28,12 +28,12 @@
         </div>
       </div>
       <div>
-        @if(\App\Support\MonthlySeoKodrankContent::url($d['visual_image'] ?? '') !== '')
-          <img class="mk-hero-visual" src="{{ \App\Support\MonthlySeoKodrankContent::url($d['visual_image']) }}" alt="">
-        @else
         @if(!empty($d['score_label']) || !empty($d['score_value']))
           <div class="mk-score">● {{ $d['score_label'] ?? '' }} <b>{{ $d['score_value'] ?? '' }}</b></div>
         @endif
+        @if(\App\Support\MonthlySeoKodrankContent::url($d['visual_image'] ?? '') !== '')
+          <img class="mk-hero-visual" src="{{ \App\Support\MonthlySeoKodrankContent::url($d['visual_image']) }}" alt="{{ $d['dash_title'] ?? 'SEO and revenue dashboard' }}">
+        @else
         <div class="mk-dash">
           <div class="mk-dash-h">
             <span><span class="mk-dots"><i style="background:#FB7185"></i><i style="background:#FBBF24"></i><i style="background:#34D399"></i></span>{{ $d['dash_title'] ?? '' }}</span>
@@ -57,9 +57,9 @@
             </div>
           </div>
         </div>
+        @endif
         @if(!empty($d['growth_label']) || !empty($d['growth_value']))
           <div class="mk-growth"><span class="mk-score">● {{ $d['growth_label'] ?? '' }} <b>{{ $d['growth_value'] ?? '' }}</b></span></div>
-        @endif
         @endif
       </div>
     </div>
