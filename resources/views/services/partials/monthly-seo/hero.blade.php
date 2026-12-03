@@ -7,7 +7,11 @@
   <div class="mk-wrap">
     <div class="mk-hero-grid">
       <div>
-        @include('services.partials.shared.breadcrumb', ['crumbs' => $d['breadcrumb'] ?? null])
+        @include('services.partials.shared.breadcrumb', ['crumbs' => [
+          ['label' => 'Home', 'url' => route('home')],
+          ['label' => 'Services', 'url' => route('services.index')],
+          ['label' => $page->name ?? 'Monthly SEO Services', 'url' => ''],
+        ]])
         <span class="mk-eyebrow"><i></i> {{ $d['eyebrow'] ?? '' }} @if(!empty($d['eyebrow_accent']))<b>| {{ $d['eyebrow_accent'] }}</b>@endif</span>
         @php
           $mkTitle = (string) ($d['title_html'] ?? '');
