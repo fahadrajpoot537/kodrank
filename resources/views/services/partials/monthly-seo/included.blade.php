@@ -12,7 +12,10 @@
     <div class="mk-feature-grid">
       @foreach($d['cards'] ?? [] as $card)
         <article class="mk-feature">
-          <span class="mk-ic">{{ $card['icon'] ?? '' }}</span>
+          <div class="mk-feature-top">
+            <span class="mk-ic">@include('services.partials.monthly-seo.icon', ['name' => \App\Support\MonthlySeoKodrankContent::icon($card['icon'] ?? '', ['gear', 'pen', 'target', 'link', 'doc', 'chart'][$loop->index % 6]), 'src' => $card['icon_image'] ?? ''])</span>
+            <span class="mk-feature-check" aria-hidden="true">@if(\App\Support\MonthlySeoKodrankContent::url($d['check_image'] ?? '') !== '')<img src="{{ \App\Support\MonthlySeoKodrankContent::url($d['check_image']) }}" alt="">@else✓@endif</span>
+          </div>
           <h3>{{ $card['title'] ?? '' }}</h3>
           <p>{{ $card['body'] ?? '' }}</p>
         </article>

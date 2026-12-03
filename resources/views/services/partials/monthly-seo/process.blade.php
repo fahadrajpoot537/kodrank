@@ -10,7 +10,7 @@
         <article class="mk-step">
           <div class="mk-step-top">
             <span class="mk-num">{{ $step['num'] ?? '' }}</span>
-            <span class="mk-ic">{{ $step['icon'] ?? '' }}</span>
+            <span class="mk-ic">@include('services.partials.monthly-seo.icon', ['name' => \App\Support\MonthlySeoKodrankContent::icon($step['icon'] ?? '', ['search', 'check', 'chart', 'refresh'][$loop->index % 4]), 'src' => $step['icon_image'] ?? ''])</span>
           </div>
           <h3>{{ $step['title'] ?? '' }}</h3>
           <p>{{ $step['body'] ?? '' }}</p>

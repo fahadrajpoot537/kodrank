@@ -19,10 +19,13 @@
           @if(!empty($d['cta_text']))
             <a class="mk-btn" href="{{ $d['cta_url'] ?? '#contact' }}">{{ $d['cta_text'] }} <span>→</span></a>
           @endif
-          @if(!empty($d['note']))<span class="mk-note">✓ {{ $d['note'] }}</span>@endif
+          @if(!empty($d['note']))<span class="mk-note">{{ $d['note'] }}</span>@endif
         </div>
       </div>
       <div>
+        @if(\App\Support\MonthlySeoKodrankContent::url($d['visual_image'] ?? '') !== '')
+          <img class="mk-hero-visual" src="{{ \App\Support\MonthlySeoKodrankContent::url($d['visual_image']) }}" alt="">
+        @else
         @if(!empty($d['score_label']) || !empty($d['score_value']))
           <div class="mk-score">● {{ $d['score_label'] ?? '' }} <b>{{ $d['score_value'] ?? '' }}</b></div>
         @endif
@@ -51,6 +54,7 @@
         </div>
         @if(!empty($d['growth_label']) || !empty($d['growth_value']))
           <div class="mk-growth"><span class="mk-score">● {{ $d['growth_label'] ?? '' }} <b>{{ $d['growth_value'] ?? '' }}</b></span></div>
+        @endif
         @endif
       </div>
     </div>

@@ -10,7 +10,7 @@
       @foreach($d['cards'] ?? [] as $card)
         <article class="mk-pain">
           <div class="mk-pain-top">
-            <span class="mk-ic">{{ $card['icon'] ?? '' }}</span>
+            <span class="mk-ic">@include('services.partials.monthly-seo.icon', ['name' => \App\Support\MonthlySeoKodrankContent::icon($card['icon'] ?? '', ['trend-down', 'doc', 'flat', 'alert'][$loop->index % 4]), 'src' => $card['icon_image'] ?? ''])</span>
             <span class="mk-num">{{ $card['num'] ?? '' }}</span>
           </div>
           <h3>{{ $card['title'] ?? '' }}</h3>

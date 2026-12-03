@@ -1,5 +1,5 @@
 @php $d = $s['pricing'] ?? []; @endphp
-<section class="mk-sec mk-pricing" id="pricing">
+<section class="mk-sec mk-pricing {{ \App\Support\MonthlySeoKodrankContent::url($d['check_image'] ?? '') !== '' ? 'has-check' : '' }}" id="pricing" @if(\App\Support\MonthlySeoKodrankContent::url($d['check_image'] ?? '') !== '') style="--mk-check:url('{{ \App\Support\MonthlySeoKodrankContent::url($d['check_image']) }}')" @endif>
   <div class="mk-wrap">
     <div class="mk-center">
       @if(!empty($d['eyebrow']))<div class="mk-kicker">{{ $d['eyebrow'] }}</div>@endif

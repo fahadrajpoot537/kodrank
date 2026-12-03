@@ -14,7 +14,7 @@
           @if(!empty($ct['lede']))<p class="mk-lede">{{ $ct['lede'] }}</p>@endif
           <div class="mk-points">
             @foreach($points as $point)
-              <div class="mk-point"><span class="mk-ic">{{ is_array($point) ? ($point['icon'] ?? '') : '' }}</span> {{ is_array($point) ? ($point['text'] ?? '') : $point }}</div>
+              <div class="mk-point"><span class="mk-ic">@include('services.partials.monthly-seo.icon', ['name' => \App\Support\MonthlySeoKodrankContent::icon(is_array($point) ? ($point['icon'] ?? '') : '', ['search', 'tag', 'user'][$loop->index % 3]), 'src' => is_array($point) ? ($point['icon_image'] ?? '') : ''])</span> {{ is_array($point) ? ($point['text'] ?? '') : $point }}</div>
             @endforeach
           </div>
         </div>
@@ -28,24 +28,36 @@
           @if(session('contact_success'))
             <p class="contact-flash" role="status">{{ session('contact_success') }}</p>
           @endif
-          <div class="form-field">
+          @php
+            $mkNameIcon = \App\Support\MonthlySeoKodrankContent::url($fields['name_icon_image'] ?? '');
+            $mkMailIcon = \App\Support\MonthlySeoKodrankContent::url($fields['email_icon_image'] ?? '');
+            $mkWebIcon = \App\Support\MonthlySeoKodrankContent::url($fields['website_icon_image'] ?? '');
+            $mkPinIcon = \App\Support\MonthlySeoKodrankContent::url($fields['country_icon_image'] ?? '');
+            $mkPlanIcon = \App\Support\MonthlySeoKodrankContent::url($fields['service_icon_image'] ?? '');
+            $mkNoteIcon = \App\Support\MonthlySeoKodrankContent::url($fields['message_icon_image'] ?? '');
+          @endphp
+          <div class="form-field mk-ico {{ $mkNameIcon !== '' ? 'has-icon' : 'mk-ico-user' }}">
+            @if($mkNameIcon !== '')<img class="mk-field-icon" src="{{ $mkNameIcon }}" alt="">@endif
             <label for="mk-name">{{ $fields['name_label'] ?? 'Full name' }}</label>
             <input type="text" id="mk-name" name="name" value="{{ old('name') }}" placeholder="{{ ($fields['name_placeholder'] ?? '') !== '' ? $fields['name_placeholder'] : ($fields['name_label'] ?? 'Full name') }}" required>
             @error('name')<span class="field-err">{{ $message }}</span>@enderror
           </div>
-          <div class="form-field">
+          <div class="form-field mk-ico {{ $mkMailIcon !== '' ? 'has-icon' : 'mk-ico-mail' }}">
+            @if($mkMailIcon !== '')<img class="mk-field-icon" src="{{ $mkMailIcon }}" alt="">@endif
             <label for="mk-email">{{ $fields['email_label'] ?? 'Work email' }}</label>
             <input type="email" id="mk-email" name="email" value="{{ old('email') }}" placeholder="{{ ($fields['email_placeholder'] ?? '') !== '' ? $fields['email_placeholder'] : ($fields['email_label'] ?? 'Work email') }}" required>
             @error('email')<span class="field-err">{{ $message }}</span>@enderror
           </div>
-          <div class="form-field">
+          <div class="form-field mk-ico {{ $mkWebIcon !== '' ? 'has-icon' : 'mk-ico-web' }}">
+            @if($mkWebIcon !== '')<img class="mk-field-icon" src="{{ $mkWebIcon }}" alt="">@endif
             <label for="mk-web">{{ $fields['website_label'] ?? 'Website URL' }}</label>
             <input type="text" id="mk-web" name="website" value="{{ old('website') }}" placeholder="{{ $fields['website_placeholder'] ?? 'https://' }}" autocomplete="url">
             @error('website')<span class="field-err">{{ $message }}</span>@enderror
           </div>
-          @include('partials.country-field', ['id' => 'monthly-seo-country', 'label' => $fields['country_label'] ?? 'Country'])
+          @include('partials.country-field', ['id' => 'monthly-seo-country', 'label' => $fields['country_label'] ?? 'Country', 'icon' => $mkPinIcon, 'class' => 'mk-ico '.($mkPinIcon !== '' ? 'has-icon' : 'mk-ico-pin')])
           @if(!empty($ct['service_options']))
-            <div class="form-field">
+            <div class="form-field mk-ico {{ $mkPlanIcon !== '' ? 'has-icon' : 'mk-ico-plan' }}">
+              @if($mkPlanIcon !== '')<img class="mk-field-icon" src="{{ $mkPlanIcon }}" alt="">@endif
               <label for="mk-plan">{{ $fields['service_label'] ?? 'Which plan interests you?' }}</label>
               <select id="mk-plan" name="service_name" required>
                 <option value="">{{ $fields['service_label'] ?? 'Which plan interests you?' }}</option>
@@ -58,7 +70,8 @@
           @else
             <input type="hidden" name="service_name" value="{{ $defaultService }}">
           @endif
-          <div class="form-field">
+          <div class="form-field mk-ico {{ $mkNoteIcon !== '' ? 'has-icon' : 'mk-ico-note' }}">
+            @if($mkNoteIcon !== '')<img class="mk-field-icon" src="{{ $mkNoteIcon }}" alt="">@endif
             <label for="mk-msg">{{ $fields['message_label'] ?? 'Anything else we should know?' }}</label>
             <textarea id="mk-msg" name="message" rows="3" placeholder="{{ ($fields['message_placeholder'] ?? '') !== '' ? $fields['message_placeholder'] : ($fields['message_label'] ?? 'Anything else we should know?') }}" required>{{ old('message') }}</textarea>
             @error('message')<span class="field-err">{{ $message }}</span>@enderror

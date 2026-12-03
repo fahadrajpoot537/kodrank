@@ -20,6 +20,7 @@
   @endpush
 @endonce
 <div class="{{ $wrapperClass }}" data-kr-country data-countries='@json($countries)'>
+  @if(!empty($icon))<img class="mk-field-icon" src="{{ $icon }}" alt="">@endif
   @if($variant === 'home')
     <div class="kr-country-wrap">
       <button type="button" class="kr-country-trigger" id="{{ $fieldId }}-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="{{ $fieldId }}-label">

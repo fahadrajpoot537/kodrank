@@ -449,8 +449,16 @@ class ServicePageController extends Controller
     private function storeSectionImage(UploadedFile $file, ServicePage $page): string
     {
         $ext = strtolower($file->getClientOriginalExtension() ?: 'jpg');
-        if (! in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'gif'], true)) {
+        if (! in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'gif', 'svg'], true)) {
             $ext = 'jpg';
+        }
+        if ($ext === 'svg') {
+            $head = strtolower((string) file_get_contents($file->getRealPath(), false, null, 0, 500));
+            if (! str_contains($head, '<svg')) {
+                throw ValidationException::withMessages([
+                    'uploads' => 'Upload an SVG file that contains an <svg> drawing.',
+                ]);
+            }
         }
 
         $base = Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME));

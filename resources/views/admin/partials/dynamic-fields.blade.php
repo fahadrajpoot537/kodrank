@@ -99,6 +99,28 @@
                   'label' => 'Label',
                   'video_url' => 'Video',
                   'video_poster' => 'Poster image',
+                  'icon' => 'Icon name',
+                  'icon_image' => 'Icon file',
+                  'visual_image' => 'Hero graphic',
+                  'avatar_image' => 'Photo',
+                  'spark_image' => 'Chart image',
+                  'check_image' => 'Check icon',
+                  'name_icon_image' => 'Name field icon',
+                  'email_icon_image' => 'Email field icon',
+                  'website_icon_image' => 'Website field icon',
+                  'country_icon_image' => 'Country field icon',
+                  'service_icon_image' => 'Plan field icon',
+                  'message_icon_image' => 'Message field icon',
+                  'kicker' => 'Small heading',
+                  'title_em' => 'Highlighted words',
+                  'title_lock' => 'Words kept on one line',
+                  'body_hit' => 'Orange sentence',
+                  'body_2_hit' => 'Second orange sentence',
+                  'art_image' => 'Side illustration',
+                  'other_image' => 'Left card illustration',
+                  'us_image' => 'Right card illustration',
+                  'spark_label' => 'Chart label',
+                  'form_sub' => 'Form note',
                   'quote' => 'Quote',
                   'name' => 'Name',
                   'role' => 'Role',
@@ -205,8 +227,8 @@
                       }
                       $html .= '<input type="text" name="'.e($nameBase).'" value="'.e($shown).'" placeholder="media/about/photo.jpg or storage/...">';
                       $html .= '<label class="admin-hint" style="display:block;margin:8px 0 4px">Or upload a new image</label>';
-                      $html .= '<input type="file" name="'.e($uploadName).'" accept="image/jpeg,image/png,image/webp,image/gif">';
-                      $html .= '<p class="admin-hint">Upload replaces the path above after Save. Max 5MB.</p>';
+                      $html .= '<input type="file" name="'.e($uploadName).'" accept="image/jpeg,image/png,image/webp,image/gif,image/svg+xml,.svg">';
+                      $html .= '<p class="admin-hint">Upload a PNG, JPG, WebP, GIF, or SVG. It replaces the path above after Save. Leave the file empty to keep the current drawing. Max 5MB.</p>';
                   } elseif ($isLong || (string) $key === 'html') {
                       $rows = (string) $key === 'html' ? 24 : ($isHtmlCopy ? 3 : 4);
                       $html .= '<textarea name="'.e($nameBase).'" rows="'.$rows.'">'.e($shown).'</textarea>';
@@ -215,6 +237,9 @@
                       }
                   } else {
                       $html .= '<input type="text" name="'.e($nameBase).'" value="'.e($shown).'">';
+                      if ((string) $key === 'icon') {
+                          $html .= '<p class="admin-hint">Icon name: trend-up, trend-down, key, eye, clock, doc, flat, alert, gear, pen, link, chart, search, check, refresh, target, tag, user.</p>';
+                      }
                   }
                   $html .= '</div>';
               }
