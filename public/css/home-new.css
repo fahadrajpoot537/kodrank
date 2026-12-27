@@ -2805,8 +2805,8 @@ body {
 
     .container,
     .kr-wrap {
-        width: calc(100% - 32px);
-        max-width: 358px !important;
+        width: calc(100% - 16px);
+        max-width: none !important;
         padding-left: 0;
         padding-right: 0;
     }
@@ -2817,8 +2817,8 @@ body {
     }
 
     .main-navbar .container {
-        width: calc(100% - 32px);
-        max-width: 358px !important;
+        width: calc(100% - 16px);
+        max-width: none !important;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -2876,8 +2876,8 @@ body {
 
     .hero-section .container {
         width: 100%;
-        max-width: 390px !important;
-        padding: 40px 16px 64px;
+        max-width: none !important;
+        padding: 40px 8px 64px;
     }
 
     .hero-content {
@@ -3864,7 +3864,7 @@ body {
         flex-wrap: wrap;
         justify-content: center;
         gap: 16px 19px;
-        max-width: 358px;
+        max-width: none;
     }
 
     .kr-ind-card {
@@ -4572,8 +4572,8 @@ body.page-home-new .nav-quote {
     body.page-home-new .nav-in,
     body.page-home-new .container,
     body.page-home-new .kr-wrap {
-        width: calc(100% - 32px) !important;
-        max-width: 358px !important;
+        width: calc(100% - 16px) !important;
+        max-width: none !important;
         margin-left: auto !important;
         margin-right: auto !important;
         padding-left: 0 !important;
