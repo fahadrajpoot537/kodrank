@@ -2847,7 +2847,7 @@ body {
 @media (max-width: 767px) {
 
     html, body {
-        overflow-x: hidden;
+        overflow-x: clip;
     }
 
     .container,
@@ -3987,6 +3987,7 @@ body {
     .kr-results {
         background: #fff;
         padding: 16px 0 24px;
+        overflow: visible;
     }
 
     .kr-results .kr-head-split h2 {
@@ -3995,33 +3996,35 @@ body {
     }
 
     .kr-work-grid {
-        display: flex;
-        overflow-x: auto;
-        overflow-y: hidden;
+        --kr-stack-nav: calc(56px + 12px);
+        --kr-stack-peek: 14px;
+        --kr-stack-gap: 20px;
+        display: block;
+        position: relative;
+        overflow: visible;
         gap: 0;
-        scroll-snap-type: x mandatory;
-        scroll-behavior: smooth;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-    }
-
-    .kr-work-grid::-webkit-scrollbar {
-        display: none;
+        transform: none;
+        filter: none;
     }
 
     .kr-work-card {
-        display: grid;
-        grid-template-columns: 144px minmax(0, 1fr);
-        gap: 12px;
-        padding: 12px 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 8px;
         width: 100%;
-        flex: 0 0 100%;
-        scroll-snap-align: start;
         border-radius: 16px;
+        position: sticky;
+        top: calc(var(--kr-stack-nav) + (var(--index0, 0) * var(--kr-stack-peek)));
+        z-index: calc(1 + var(--index0, 0));
+        margin: 0 0 var(--kr-stack-gap);
+        background: #fff;
+        transform-origin: center top;
+        backface-visibility: hidden;
     }
 
-    .kr-work-card.is-active {
-        display: grid;
+    .kr-work-card:last-child {
+        margin-bottom: 0;
     }
 
     .kr-work-top {
@@ -4030,22 +4033,21 @@ body {
 
     .kr-laptop,
     .kr-laptop-base {
-        grid-column: 1;
-        grid-row: 1 / span 3;
         margin: 0;
+        width: 100%;
     }
 
     .kr-laptop {
-        background: #0F1318;
-        border-radius: 12px;
-        min-height: 194px;
-        height: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 10px 6px;
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+        min-height: 0;
+        height: auto;
+        display: block;
+        padding: 0;
         position: relative;
-        overflow: hidden;
+        overflow: visible;
+        box-shadow: none;
     }
 
     .kr-laptop-base {
@@ -4053,29 +4055,26 @@ body {
     }
 
     .kr-work-card h3 {
-        grid-column: 2;
-        grid-row: 1;
-        font-size: 15px;
-        line-height: 19px;
-        margin: 0 0 6px;
+        font-size: 16px;
+        line-height: 21px;
+        margin: 2px 0 0;
     }
 
     .kr-work-card > p {
-        grid-column: 2;
-        grid-row: 2;
         font-size: 14px;
         line-height: 21px;
         min-height: 0;
-        margin: 0 0 8px;
+        margin: 0;
     }
 
     .kr-laptop-screen {
         min-height: 0;
         width: 100%;
         height: auto;
-        background: #0F1318;
-        border-radius: 8px;
-        overflow: hidden;
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+        overflow: visible;
     }
 
     body.page-home-new .kr-work-card .kr-case-shot {
@@ -4083,8 +4082,10 @@ body {
         height: auto;
         object-fit: contain;
         object-position: center;
-        transform: scale(1.1);
-        background: #0F1318;
+        transform: none;
+        background: transparent;
+        border: 0;
+        border-radius: 0;
     }
 
     .kr-kpis,
@@ -4105,13 +4106,13 @@ body {
     }
 
     .kr-work-foot {
-        grid-column: 2;
-        grid-row: 3;
-        flex-direction: column;
-        align-items: flex-start;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
         border-top: 0;
-        padding-top: 0;
+        padding-top: 4px;
         gap: 8px;
+        width: 100%;
     }
 
     .kr-metrics div b {
@@ -4123,15 +4124,16 @@ body {
     }
 
     .kr-case-btn {
-        align-self: flex-end;
-        font-size: 8.5px;
-        padding: 2px 10px;
+        align-self: center;
+        font-size: 11px;
+        padding: 6px 12px;
         border-color: #F3791F;
         color: #F3791F;
+        white-space: nowrap;
     }
 
     .kr-work-pager {
-        margin-top: 12px;
+        display: none;
     }
 
     .kr-tech {
@@ -4594,9 +4596,13 @@ body {
 
 /* ================= KODRANK HOMEPAGE RAIL + NAV ================= */
 
+html:has(body.page-home-new) {
+    overflow-x: clip;
+}
+
 body.page-home-new {
     font-family: 'Inter', sans-serif;
-    overflow-x: hidden;
+    overflow-x: clip;
     color: #171717;
     background: #fff;
 }
@@ -4758,8 +4764,9 @@ body.page-home-new .kr-work-card .kr-case-shot {
         height: auto;
         object-fit: contain;
         object-position: center;
-        transform: scale(1.1);
-        background: #0F1318;
+        transform: none;
+        background: transparent;
+        border: 0;
     }
 
     body.page-home-new .kr-form-card .kr-recaptcha .g-recaptcha {

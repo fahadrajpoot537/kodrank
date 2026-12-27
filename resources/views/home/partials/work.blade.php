@@ -24,7 +24,7 @@
           $shot = home_media_url($case['image'] ?? '');
           $caseUrl = $case['url'] ?? ($case['cta_url'] ?? '/results');
         @endphp
-        <article class="kr-work-card">
+        <article class="kr-work-card" style="--index0: {{ $i }}">
           <div class="kr-work-top">
             <span><span class="kr-work-ico"><i class="bi {{ $case['icon'] ?? 'bi-code-slash' }}"></i></span> {{ $case['tag'] ?? '' }}</span>
             <span class="kr-work-go"><i class="bi bi-arrow-up-right"></i></span>
