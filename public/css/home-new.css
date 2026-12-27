@@ -3532,8 +3532,8 @@ body {
     .kr-head-split .kr-lede {
         border-left: 1px solid rgba(243, 121, 31, 0.6);
         padding-left: 11px;
-        font-size: 9px;
-        line-height: 12px;
+        font-size: 12px;
+        line-height: 16px;
         color: #475569;
     }
 
@@ -3581,7 +3581,7 @@ body {
     }
 
     .kr-svc-card {
-        flex: 0 0 100%;
+        flex: 0 0 calc(100% - 24px);
         min-height: 126px;
         padding: 9px 12px;
         border-radius: 16px;
@@ -3677,8 +3677,8 @@ body {
         grid-column: 3;
         grid-row: 2 / span 2;
         max-width: none;
-        font-size: 9.5px;
-        line-height: 13px;
+        font-size: 12px;
+        line-height: 16px;
         color: #D4D4D4;
         margin: 4px 0 0;
         align-self: start;
@@ -3999,15 +3999,15 @@ body {
     .kr-work-card h3 {
         grid-column: 2;
         grid-row: 1;
-        font-size: 12px;
-        line-height: 15px;
+        font-size: 13px;
+        line-height: 16px;
         margin: 0 0 6px;
     }
 
     .kr-work-card > p {
         grid-column: 2;
         grid-row: 2;
-        font-size: 9px;
+        font-size: 12px;
         line-height: 16px;
         min-height: 0;
         margin: 0 0 8px;
@@ -4077,8 +4077,8 @@ body {
     }
 
     .kr-tech .kr-lede {
-        font-size: 8.2px;
-        line-height: 11px;
+        font-size: 12px;
+        line-height: 16px;
         color: #fff;
         border-left-color: rgba(243, 121, 31, 0.6);
     }
