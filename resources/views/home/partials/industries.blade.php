@@ -30,14 +30,12 @@
       @endif
     </div>
     <div class="kr-ind-grid">
-      @foreach($industries['items'] ?? [] as $item)
+      @foreach($industries['items'] ?? [] as $index => $item)
         @php
           $name = $item['name'] ?? '';
           $iconImage = home_media_url($item['icon_image'] ?? '');
-          $url = $item['url'] ?? '#contact';
-          if ($url === '' || $url === '#') { $url = '#contact'; }
         @endphp
-        <a class="kr-ind-card" href="{{ $url }}">
+        <div class="kr-ind-card{{ $index >= 5 ? ' kr-ind-extra' : '' }}">
           <div class="kr-ind-inner">
             <span class="kr-ind-ico">
               @if($iconImage !== '')
@@ -47,9 +45,8 @@
               @endif
             </span>
             <strong>{{ $name }}</strong>
-            <span class="kr-ind-go"><i class="bi bi-arrow-right"></i></span>
           </div>
-        </a>
+        </div>
       @endforeach
     </div>
   </div>

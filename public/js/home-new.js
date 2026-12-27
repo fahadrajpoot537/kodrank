@@ -107,4 +107,21 @@
     next: document.querySelector('.kr-review-next'),
     prev: document.querySelector('.kr-review-prev')
   });
+
+  function fitHomeRecaptcha() {
+    var wrap = document.querySelector('body.page-home-new .kr-form-card .kr-recaptcha');
+    var widget = wrap && wrap.querySelector('.g-recaptcha');
+    if (!wrap || !widget) return;
+    var available = wrap.clientWidth || 304;
+    var scale = Math.min(1, available / 304);
+    widget.style.transformOrigin = 'left top';
+    widget.style.transform = scale < 0.999 ? 'scale(' + scale + ')' : 'none';
+    wrap.style.height = Math.ceil(78 * scale) + 'px';
+  }
+
+  fitHomeRecaptcha();
+  window.addEventListener('resize', fitHomeRecaptcha);
+  window.addEventListener('load', fitHomeRecaptcha);
+  setTimeout(fitHomeRecaptcha, 400);
+  setTimeout(fitHomeRecaptcha, 1200);
 })();
