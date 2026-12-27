@@ -20,59 +20,91 @@
     return window.matchMedia('(max-width: 767px)').matches;
   }
 
-  document.querySelectorAll('.kr-svc-grid').forEach(function (grid) {
-    var mobile = grid.parentElement.querySelector('.kr-svc-mobile');
-    if (!mobile) return;
-    var cards = grid.querySelectorAll('.kr-svc-card');
-    var dots = mobile.querySelectorAll('.kr-svc-pager i');
-    var next = mobile.querySelector('.kr-svc-next');
+  function cardStep(track, cardSelector) {
+    var card = track.querySelector(cardSelector);
+    if (!card) return track.clientWidth || 1;
+    var style = window.getComputedStyle(track);
+    var gap = parseFloat(style.columnGap || style.gap) || 0;
+    return card.getBoundingClientRect().width + gap;
+  }
+
+  function bindCarousel(track, options) {
+    if (!track) return;
+    var cards = track.querySelectorAll(options.cardSelector);
+    var dots = options.dots ? Array.prototype.slice.call(options.dots) : [];
     var index = 0;
-    function show(i) {
+    var ticking = false;
+
+    function setIndex(i) {
       if (!cards.length) return;
-      index = (i + cards.length) % cards.length;
-      cards[index].scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
-      dots.forEach(function (dot, n) { dot.classList.toggle('on', n === index); });
+      index = Math.max(0, Math.min(cards.length - 1, i));
+      dots.forEach(function (dot, n) {
+        dot.classList.toggle('on', n === index);
+      });
     }
-    if (next) next.addEventListener('click', function () { show(index + 1); });
-    grid.addEventListener('scroll', function () {
-      if (!krIsMobile() || !cards[0]) return;
-      var w = cards[0].getBoundingClientRect().width + 10;
-      var i = Math.round(grid.scrollLeft / w);
-      dots.forEach(function (dot, n) { dot.classList.toggle('on', n === i); });
-      index = i;
+
+    function go(i) {
+      if (!cards.length) return;
+      var next = (i + cards.length) % cards.length;
+      var step = cardStep(track, options.cardSelector);
+      track.scrollTo({ left: next * step, behavior: 'smooth' });
+      setIndex(next);
+    }
+
+    if (options.next) {
+      options.next.addEventListener('click', function (e) {
+        e.preventDefault();
+        go(index + 1);
+      });
+    }
+    if (options.prev) {
+      options.prev.addEventListener('click', function (e) {
+        e.preventDefault();
+        go(index - 1);
+      });
+    }
+    dots.forEach(function (dot, n) {
+      dot.setAttribute('role', 'button');
+      dot.setAttribute('tabindex', '0');
+      dot.addEventListener('click', function () { go(n); });
+      dot.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          go(n);
+        }
+      });
+    });
+
+    track.addEventListener('scroll', function () {
+      if (!krIsMobile() || ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        var step = cardStep(track, options.cardSelector) || 1;
+        setIndex(Math.round(track.scrollLeft / step));
+        ticking = false;
+      });
+    }, { passive: true });
+  }
+
+  document.querySelectorAll('.kr-svc-grid').forEach(function (grid) {
+    var mobile = grid.nextElementSibling;
+    if (!mobile || !mobile.classList.contains('kr-svc-mobile')) return;
+    bindCarousel(grid, {
+      cardSelector: '.kr-svc-card',
+      dots: mobile.querySelectorAll('.kr-svc-pager i'),
+      next: mobile.querySelector('.kr-svc-next')
     });
   });
 
-  var workCards = document.querySelectorAll('.kr-work-card');
-  var workDots = document.querySelectorAll('.kr-work-pager i');
-  var workIndex = 0;
-  function showWork(i) {
-    if (!workCards.length) return;
-    workIndex = (i + workCards.length) % workCards.length;
-    workCards.forEach(function (card, n) { card.classList.toggle('is-active', n === workIndex); });
-    workDots.forEach(function (dot, n) { dot.classList.toggle('on', n === workIndex); });
-  }
-  if (workCards.length) {
-    showWork(0);
-    workDots.forEach(function (dot, n) {
-      dot.addEventListener('click', function () { showWork(n); });
-    });
-  }
+  bindCarousel(document.querySelector('.kr-work-grid'), {
+    cardSelector: '.kr-work-card',
+    dots: document.querySelectorAll('.kr-work-pager i')
+  });
 
-  var reviewCards = document.querySelectorAll('.kr-review-card');
-  var reviewDots = document.querySelectorAll('.kr-reviews .kr-dots i');
-  var reviewIndex = 0;
-  function showReview(i) {
-    if (!reviewCards.length) return;
-    reviewIndex = (i + reviewCards.length) % reviewCards.length;
-    reviewCards.forEach(function (card, n) { card.classList.toggle('is-active', n === reviewIndex); });
-    reviewDots.forEach(function (dot, n) { dot.classList.toggle('on', n === reviewIndex); });
-  }
-  if (reviewCards.length) {
-    showReview(0);
-    var prev = document.querySelector('.kr-review-prev');
-    var next = document.querySelector('.kr-review-next');
-    if (prev) prev.addEventListener('click', function () { showReview(reviewIndex - 1); });
-    if (next) next.addEventListener('click', function () { showReview(reviewIndex + 1); });
-  }
+  bindCarousel(document.querySelector('.kr-review-grid'), {
+    cardSelector: '.kr-review-card',
+    dots: document.querySelectorAll('.kr-reviews .kr-dots i'),
+    next: document.querySelector('.kr-review-next'),
+    prev: document.querySelector('.kr-review-prev')
+  });
 })();

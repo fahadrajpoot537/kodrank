@@ -3551,6 +3551,8 @@ body {
         gap: 10px;
         overflow-x: auto;
         scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
         position: relative;
     }
@@ -3710,15 +3712,20 @@ body {
     .kr-dots i {
         width: 6px;
         height: 6px;
+        padding: 10px;
         border-radius: 50%;
         background: rgba(12, 12, 16, 0.8);
+        background-clip: content-box;
+        box-sizing: content-box;
         display: block;
+        cursor: pointer;
     }
 
     .kr-svc-pager i.on,
     .kr-work-pager i.on,
     .kr-dots i.on {
         background: #FF6B00;
+        background-clip: content-box;
     }
 
     .kr-svc-mobile a {
@@ -3914,16 +3921,27 @@ body {
 
     .kr-work-grid {
         display: flex;
-        overflow: hidden;
+        overflow-x: auto;
+        overflow-y: hidden;
         gap: 0;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .kr-work-grid::-webkit-scrollbar {
+        display: none;
     }
 
     .kr-work-card {
-        display: none;
+        display: grid;
         grid-template-columns: 144px minmax(0, 1fr);
         gap: 12px;
         padding: 12px 8px;
         width: 100%;
+        flex: 0 0 100%;
+        scroll-snap-align: start;
         border-radius: 16px;
     }
 
@@ -4145,15 +4163,28 @@ body {
 
     .kr-review-stage {
         position: relative;
-        padding: 0 28px;
+        padding: 0 36px;
     }
 
     .kr-review-grid {
-        display: block;
+        display: flex;
+        overflow-x: auto;
+        overflow-y: hidden;
+        gap: 0;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .kr-review-grid::-webkit-scrollbar {
+        display: none;
     }
 
     .kr-review-card {
-        display: none;
+        display: flex;
+        flex: 0 0 100%;
+        scroll-snap-align: start;
         background: #fff;
         border-radius: 24px;
         padding: 24px 28px;
@@ -4162,7 +4193,7 @@ body {
     }
 
     .kr-review-card.is-active {
-        display: block;
+        display: flex;
     }
 
     .kr-review-top {
@@ -4206,6 +4237,10 @@ body {
 
     .kr-review-prev { left: 0; }
     .kr-review-next { right: 0; }
+    .kr-review-prev,
+    .kr-review-next {
+        z-index: 3;
+    }
 
     .kr-reviews .kr-dots {
         margin-top: 20px;
@@ -4216,6 +4251,7 @@ body {
         height: 8px;
         border-radius: 999px;
         background: #F3791F;
+        background-clip: content-box;
     }
 
     .kr-faq {
