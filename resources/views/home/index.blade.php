@@ -1,6 +1,7 @@
-@extends('layouts.site')
+@extends('layouts.home')
 
 @section('content')
+@include('home.partials.media-url')
 @include('home.partials.nav')
 @include('home.partials.hero')
 @include('home.partials.strip')
@@ -17,5 +18,5 @@
 @include('home.partials.faq')
 @include('home.partials.band')
 @include('home.partials.contact')
-@include('home.partials.footer')
+@include('home.partials.footer-home')
 @endsection

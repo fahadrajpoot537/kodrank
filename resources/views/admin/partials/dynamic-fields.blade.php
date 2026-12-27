@@ -34,8 +34,8 @@
               return false;
           }
 
-          return (bool) preg_match('/(^|_)(image|photo|poster|logo|background_image|og_image|hero_image)(_|$)/', $k)
-              || in_array($k, ['image', 'photo', 'background_image', 'og_image'], true);
+          return (bool) preg_match('/(^|_)(image|photo|poster|logo|background_image|og_image|hero_image|illustration|art|avatar|icon_image)(_|$)/', $k)
+              || in_array($k, ['image', 'photo', 'background_image', 'og_image', 'illustration', 'art', 'avatar'], true);
       }
 
       function admin_image_public_url(?string $path): ?string
@@ -117,6 +117,7 @@
                   'body_hit' => 'Orange sentence',
                   'body_2_hit' => 'Second orange sentence',
                   'art_image' => 'Side illustration',
+                  'art_icon' => 'Decorative icon',
                   'other_image' => 'Left card illustration',
                   'us_image' => 'Right card illustration',
                   'spark_label' => 'Chart label',
@@ -143,10 +144,18 @@
               ];
               $label = $nice[$key] ?? ucwords(str_replace('_', ' ', (string) $key));
               $htmlKey = (string) $key;
-              if (in_array($htmlKey, ['title', 'title_accent'], true) && isset($data['title_html']) && is_string($data['title_html']) && trim($data['title_html']) !== '') {
+              if (in_array($htmlKey, ['title', 'title_accent', 'title_em'], true) && isset($data['title_html']) && is_string($data['title_html']) && trim($data['title_html']) !== '') {
+                  $html .= '<input type="hidden" name="'.e($nameBase).'" value="'.e(is_string($value) ? $value : '').'">';
                   continue;
               }
               if ($htmlKey === 'lede' && isset($data['lede_html']) && is_string($data['lede_html']) && trim($data['lede_html']) !== '') {
+                  $html .= '<input type="hidden" name="'.e($nameBase).'" value="'.e(is_string($value) ? $value : '').'">';
+                  continue;
+              }
+              if (in_array($htmlKey, ['video_alt', 'video_url', 'video_poster'], true) && empty($data['video_url']) && ! empty($data['background_image'])) {
+                  continue;
+              }
+              if (in_array($htmlKey, ['icon_image', 'icon_image_alt'], true) && trim((string) ($data['icon_image'] ?? '')) === '' && array_key_exists('art_image', $data)) {
                   continue;
               }
 

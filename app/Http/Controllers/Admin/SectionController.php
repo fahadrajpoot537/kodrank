@@ -132,8 +132,14 @@ class SectionController extends Controller
     private function storeImage(UploadedFile $file): string
     {
         $ext = strtolower($file->getClientOriginalExtension() ?: 'jpg');
-        if (! in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'gif'], true)) {
+        if (! in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'gif', 'svg'], true)) {
             $ext = 'jpg';
+        }
+        if ($ext === 'svg') {
+            $head = strtolower((string) file_get_contents($file->getRealPath(), false, null, 0, 500));
+            if (! str_contains($head, '<svg')) {
+                $ext = 'jpg';
+            }
         }
 
         $base = Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME));

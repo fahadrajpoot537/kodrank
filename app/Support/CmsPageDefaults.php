@@ -111,6 +111,8 @@ class CmsPageDefaults
         self::seedHomepageTestimonialsIfPlaceholder();
         self::syncHomepageServiceUrls();
         self::fixIndustryContactLinks();
+        HomepageDesignDefaults::mergeIntoDatabase(false);
+        HomepageDesignDefaults::cleanupDatabase();
     }
 
     /**

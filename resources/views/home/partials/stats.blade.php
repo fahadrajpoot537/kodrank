@@ -1,29 +1,29 @@
-<section class="sec-ink stats-sec">
-  <div class="wrap">
-    <dl class="stats rv">
-      @foreach($c['stats']['items'] ?? [] as $stat)
-        <div>
-          <dt>
-            @if(!empty($stat['suffix']))
-              {{ $stat['value'] ?? '' }}<span>{{ $stat['suffix'] }}</span>
-            @elseif(!empty($stat['accent']))
-              @php
-                $accentVal = (string) ($stat['value'] ?? '');
-                $accentNum = $accentVal;
-                $accentSfx = '';
-                if (preg_match('/^(.*?)(%)$/u', $accentVal, $m)) {
-                    $accentNum = $m[1];
-                    $accentSfx = $m[2];
-                }
-              @endphp
-              {{ $accentNum }}@if($accentSfx !== '')<span>{{ $accentSfx }}</span>@endif
+@php
+  $statIcons = ['bi-people-fill', 'bi-star-fill', 'bi-bullseye', 'bi-bar-chart-line'];
+@endphp
+<section class="kr-stats-band">
+  <div class="kr-wrap">
+    <div class="kr-stats">
+      @foreach($c['stats']['items'] ?? [] as $i => $stat)
+        @php
+          $iconImage = home_media_url($stat['icon_image'] ?? '');
+          $value = (string) ($stat['value'] ?? '');
+          $suffix = (string) ($stat['suffix'] ?? '');
+        @endphp
+        <div class="kr-stat">
+          <span>
+            @if($iconImage !== '')
+              <img src="{{ $iconImage }}" alt="{{ $stat['icon_image_alt'] ?? '' }}">
             @else
-              {{ $stat['value'] ?? '' }}
+              <i class="bi {{ $stat['icon'] ?? $statIcons[$i % count($statIcons)] }}"></i>
             @endif
-          </dt>
-          <dd>{{ $stat['label'] ?? '' }}</dd>
+          </span>
+          <div>
+            <b>{{ $value }}{{ $suffix }}</b>
+            <small>{{ $stat['label'] ?? '' }}</small>
+          </div>
         </div>
       @endforeach
-    </dl>
+    </div>
   </div>
 </section>

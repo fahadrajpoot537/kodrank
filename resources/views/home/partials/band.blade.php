@@ -1,34 +1,48 @@
 @php
-  $bandBg = trim((string) ($c['band']['background_image'] ?? ''));
-  $bandBgUrl = $bandBg === '' ? '' : (str_starts_with($bandBg, 'http://') || str_starts_with($bandBg, 'https://') ? $bandBg : asset(ltrim($bandBg, '/')));
+  $band = $c['band'] ?? [];
+  $bandBg = home_media_url($band['background_image'] ?? '');
+  $bandIcons = ['bi-search', 'bi-bar-chart', 'bi-code-slash', 'bi-chat-dots'];
 @endphp
-<section class="band" @if($bandBgUrl !== '') style="background-image:url('{{ $bandBgUrl }}')" @endif>
-  <div class="wrap band-in">
-    <div class="rv">
-      @if(!empty($c['band']['eyebrow']))
-        <p class="eyebrow">{{ $c['band']['eyebrow'] }}</p>
+<section class="kr-audit" id="audit" @if($bandBg !== '') style="background-image:url('{{ $bandBg }}')" @endif>
+  <div class="kr-wrap kr-audit-grid">
+    <div>
+      @if(!empty($band['eyebrow']))
+        <div class="kr-eyebrow">{{ $band['eyebrow'] }}</div>
       @endif
-      <h2>{{ $c['band']['title'] ?? '' }}</h2>
-      @if(!empty($c['band']['body']))
-        <p>{{ $c['band']['body'] }}</p>
-      @endif
-      <div class="band-actions">
-        @if(!empty($c['band']['cta_text']))
-          <a class="btn btn-primary" href="{{ $c['band']['cta_url'] ?? '#contact' }}">{{ $c['band']['cta_text'] }}
-            <svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11m0 0-4.2-4.2M13 8l-4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
+      <h2>
+        @if(!empty($band['title_html']))
+          {!! $band['title_html'] !!}
+        @else
+          {{ $band['title'] ?? '' }}
         @endif
-        @if(!empty($c['band']['secondary_cta_text']))
-          <a class="btn btn-ghost-light" href="{{ $c['band']['secondary_cta_url'] ?? '#contact' }}">{{ $c['band']['secondary_cta_text'] }}</a>
+      </h2>
+      @if(!empty($band['body']))
+        <p>{{ $band['body'] }}</p>
+      @endif
+      <div class="kr-audit-actions">
+        @if(!empty($band['cta_text']))
+          <a class="kr-btn-orange" href="{{ $band['cta_url'] ?? '#contact' }}"><i class="bi bi-rocket-takeoff"></i> {{ $band['cta_text'] }}</a>
+        @endif
+        @if(!empty($band['secondary_cta_text']))
+          <a class="kr-btn-ghost" href="{{ $band['secondary_cta_url'] ?? '#contact' }}"><i class="bi bi-calendar3"></i> <span>{{ $band['secondary_cta_text'] }}</span></a>
         @endif
       </div>
     </div>
-    @if(!empty($c['band']['items']))
-      <ul class="band-list rv">
-        @foreach($c['band']['items'] as $item)
-          <li><b>{{ $item['num'] ?? '' }}</b><span>{{ $item['text'] ?? '' }}</span></li>
-        @endforeach
-      </ul>
-    @endif
+    <div class="kr-audit-list">
+      @foreach($band['items'] ?? [] as $i => $item)
+        @php $iconImage = home_media_url($item['icon_image'] ?? ''); @endphp
+        <div>
+          <span>
+            @if($iconImage !== '')
+              <img src="{{ $iconImage }}" alt="">
+            @else
+              <i class="bi {{ $item['icon'] ?? $bandIcons[$i % count($bandIcons)] }}"></i>
+            @endif
+          </span>
+          <i class="bi bi-chevron-right" style="color:#F3791F"></i>
+          {{ $item['text'] ?? '' }}
+        </div>
+      @endforeach
+    </div>
   </div>
 </section>

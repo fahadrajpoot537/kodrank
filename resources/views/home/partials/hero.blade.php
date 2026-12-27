@@ -1,41 +1,39 @@
-<section class="hero" id="top">
-  <div class="hero-media">
-    <img
-      class="hero-poster"
-      src="{{ asset('media/hero-poster.jpg') }}"
-      alt="{{ $c['site']['hero_image_alt'] ?? ($c['hero']['video_alt'] ?? 'KodRank web development and SEO services') }}"
-      width="1920"
-      height="1080"
-      decoding="async"
-      fetchpriority="high"
-    >
-    <video id="heroVideo"
-      muted loop playsinline disablepictureinpicture preload="none"
-      poster="{{ asset('media/hero-poster.jpg') }}"
-      data-webm="{{ asset('media/hero.webm') }}"
-      data-mp4="{{ asset('media/hero.mp4') }}"
-      aria-label="{{ $c['hero']['video_alt'] ?? 'KodRank web development and SEO services background video' }}">
-    </video>
-    <div class="hero-scrim" aria-hidden="true"></div>
-  </div>
-
-  <div class="hero-in">
-    <h1>{{ $c['hero']['title'] ?? '' }}@if(!empty($c['hero']['title_em'])) <em>{{ $c['hero']['title_em'] }}</em>@endif</h1>
-    @if(!empty($c['hero']['sub']))
-      <p class="hero-sub">{{ $c['hero']['sub'] }}</p>
-    @endif
-    @if(!empty($c['hero']['supporting']))
-      <p class="hero-supporting">{{ $c['hero']['supporting'] }}</p>
-    @endif
-    <div class="hero-actions">
-      @if(!empty($c['hero']['primary_cta_text']))
-        <a class="btn btn-primary" href="{{ $c['hero']['primary_cta_url'] ?? '#contact' }}">{{ $c['hero']['primary_cta_text'] }}
-          <svg viewBox="0 0 16 16" fill="none"><path d="M2 8h11m0 0-4.2-4.2M13 8l-4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
+@php
+  $hero = $c['hero'] ?? [];
+  $heroBg = home_media_url($hero['background_image'] ?? '', 'media/home/kr-hero-bg.png');
+  $heroAlt = $hero['background_image_alt'] ?? ($c['site']['hero_image_alt'] ?? 'KodRank web development and SEO services');
+@endphp
+<section class="hero-section" id="home" @if($heroBg !== '') style="background-image: linear-gradient(90deg, rgba(12,12,16,.97) 0%, rgba(12,12,16,.90) 36%, rgba(12,12,16,.48) 62%, rgba(12,12,16,.16) 100%), url('{{ $heroBg }}')" @endif aria-label="{{ $heroAlt }}">
+  <div class="container">
+    <div class="hero-content">
+      <h1>
+        @if(!empty($hero['title_html']))
+          {!! $hero['title_html'] !!}
+        @else
+          {{ $hero['title'] ?? '' }}
+          @if(!empty($hero['title_em']))
+            <span>{{ $hero['title_em'] }}</span>
+          @endif
+        @endif
+      </h1>
+      @if(!empty($hero['sub']))
+        <p class="hero-subtitle">{{ $hero['sub'] }}</p>
       @endif
-      @if(!empty($c['hero']['secondary_cta_text']))
-        <a class="btn btn-ghost-light" href="{{ $c['hero']['secondary_cta_url'] ?? '#process' }}">{{ $c['hero']['secondary_cta_text'] }}</a>
+      @if(!empty($hero['supporting']))
+        <p class="hero-description">{{ $hero['supporting'] }}</p>
       @endif
+      <div class="hero-buttons">
+        @if(!empty($hero['primary_cta_text']))
+          <a href="{{ $hero['primary_cta_url'] ?? '#contact' }}" class="quote-btn">
+            {{ $hero['primary_cta_text'] }} <i class="bi bi-arrow-right"></i>
+          </a>
+        @endif
+        @if(!empty($hero['secondary_cta_text']))
+          <a href="{{ $hero['secondary_cta_url'] ?? '#how-we-work' }}" class="secondary-btn">
+            {{ $hero['secondary_cta_text'] }}
+          </a>
+        @endif
+      </div>
     </div>
   </div>
 </section>

@@ -114,6 +114,8 @@ class HomepageSeeder extends Seeder
                     'secondary_cta_text' => 'See how it works',
                     'secondary_cta_url' => '#process',
                     'video_alt' => 'KodRank web development and SEO services background video',
+                    'background_image' => 'media/home/kr-hero-bg.png',
+                    'background_image_alt' => 'KodRank web development and SEO services',
                 ],
             ],
             [
@@ -170,25 +172,25 @@ class HomepageSeeder extends Seeder
                     'steps' => [
                         [
                             'num' => '01',
-                            'title' => 'Research first',
+                            'title' => 'Research First',
                             'body' => 'We map your market, competitors, and the exact keywords your buyers search before a single wireframe exists.',
                             'tag' => 'Keyword + intent mapping',
                         ],
                         [
                             'num' => '02',
-                            'title' => 'Architect for search',
+                            'title' => 'Architect for Search',
                             'body' => 'Your site structure, URLs, and content hierarchy are designed around how Google crawls — and how humans decide.',
                             'tag' => 'SEO-led architecture',
                         ],
                         [
                             'num' => '03',
-                            'title' => 'Build it right',
+                            'title' => 'Build It Right',
                             'body' => 'Clean code, fast loads, mobile-perfect, schema baked in. Technically sound at the source, not patched later.',
                             'tag' => 'Performance engineering',
                         ],
                         [
                             'num' => '04',
-                            'title' => 'Launch ready to rank',
+                            'title' => 'Launch Ready to Rank',
                             'body' => 'You go live optimized — indexed, structured, and written to convert. No cleanup project waiting in the wings.',
                             'tag' => 'Optimized handover',
                         ],
@@ -497,7 +499,7 @@ class HomepageSeeder extends Seeder
                 [
                     'label' => $section['label'],
                     'sort_order' => $section['sort_order'],
-                    'data' => $section['data'],
+                    'data' => \App\Support\HomepageDesignDefaults::mergeSection($section['key'], $section['data'], true),
                 ]
             );
         }

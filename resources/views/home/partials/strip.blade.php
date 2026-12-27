@@ -1,7 +1,9 @@
-<div class="strip">
-  <div class="wrap strip-in">
-    @foreach($c['strip']['items'] ?? [] as $item)
-      <span class="strip-item">{{ $item }}</span>
-    @endforeach
+<section class="technology-bar">
+  <div class="container">
+    <div class="technology-list">
+      @foreach($c['strip']['items'] ?? [] as $item)
+        <span>{{ $item }}</span>
+      @endforeach
+    </div>
   </div>
-</div>
+</section>
