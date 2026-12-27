@@ -2877,7 +2877,7 @@ body {
     .hero-section .container {
         width: 100%;
         max-width: 390px !important;
-        padding: 40px 16px 28px;
+        padding: 40px 16px 64px;
     }
 
     .hero-content {
