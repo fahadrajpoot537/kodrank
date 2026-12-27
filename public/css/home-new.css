@@ -1646,8 +1646,24 @@ body {
     flex-wrap: wrap;
     justify-content: center;
     gap: 28px;
-    max-width: 880px;
+    max-width: none;
+    width: 100%;
     margin: 0 auto;
+}
+
+@media (min-width: 992px) {
+    .kr-ind-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 196px);
+        justify-content: space-between;
+        gap: 28px 20px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .kr-ind-grid {
+        grid-template-columns: repeat(5, 196px);
+    }
 }
 
 .kr-ind-card {
@@ -3212,8 +3228,8 @@ body {
     }
 
     .work-heading h2 {
-        font-size: 28px;
-        line-height: 34px;
+        font-size: 26px;
+        line-height: 32px;
         font-weight: 700;
         letter-spacing: -0.7px;
         margin-bottom: 12px;
@@ -3225,6 +3241,7 @@ body {
 
     .work-heading h2 span {
         color: #F3791F;
+        white-space: nowrap;
     }
 
     .work-heading p {
@@ -3862,35 +3879,38 @@ body {
     }
 
     .kr-ind-grid {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 16px 19px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        justify-content: stretch;
+        gap: 14px 12px;
         max-width: none;
     }
 
     .kr-ind-card {
-        width: 104px;
-        height: 104px;
+        width: 100%;
+        max-width: none;
+        height: auto;
+        aspect-ratio: 1;
         padding: 0;
         background: #fff;
         box-shadow: 0 12px 28px -6px rgba(249, 115, 22, 0.18), 0 0 0 1px rgba(253, 232, 211, 0.85);
         position: relative;
         overflow: hidden;
+        justify-self: center;
     }
 
     .kr-ind-card::after {
         content: "";
         position: absolute;
-        width: 46px;
-        height: 46px;
-        right: 4px;
-        top: 2px;
-        border: 2px solid #F97316;
-        border-left-color: transparent;
-        border-bottom-color: transparent;
+        inset: 0;
+        width: auto;
+        height: auto;
+        border: 0;
         border-radius: 50%;
-        transform: rotate(18deg);
+        background: conic-gradient(from 16deg, #F97316 0deg 70deg, transparent 70deg 360deg);
+        -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 6.2px), #000 calc(100% - 5.6px), #000 calc(100% - 3.6px), transparent calc(100% - 3px));
+        mask: radial-gradient(farthest-side, transparent calc(100% - 6.2px), #000 calc(100% - 5.6px), #000 calc(100% - 3.6px), transparent calc(100% - 3px));
+        transform: none;
         pointer-events: none;
     }
 

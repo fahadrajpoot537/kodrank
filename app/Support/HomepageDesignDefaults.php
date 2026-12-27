@@ -31,7 +31,7 @@ class HomepageDesignDefaults
                 ],
             ],
             'process' => [
-                'title_html' => 'Our web development and SEO<br>services start with research, not a<br><span>template.</span>',
+                'title_html' => 'Our web development and SEO<br>services start with research,<br><span>not a template.</span>',
                 'steps' => [
                     ['title' => 'Research First', 'phase' => 'PHASE 01', 'step_label' => 'STEP 01', 'icon' => 'bi-search', 'art_image' => '', 'art_image_alt' => 'Research illustration'],
                     ['title' => 'Architect for Search', 'phase' => 'PHASE 02', 'step_label' => 'STEP 02', 'icon' => 'bi-code-slash', 'art_image' => '', 'art_image_alt' => 'Architecture illustration'],
@@ -242,9 +242,12 @@ class HomepageDesignDefaults
         }
 
         if ($key === 'process') {
-            $oldHeading = 'Our web development and SEO services start with research, <span>not a template.</span>';
-            if (($data['title_html'] ?? '') === $oldHeading || ($data['title_html'] ?? '') === '') {
-                $data['title_html'] = 'Our web development and SEO<br>services start with research, not a<br><span>template.</span>';
+            $oldHeadings = [
+                'Our web development and SEO services start with research, <span>not a template.</span>',
+                'Our web development and SEO<br>services start with research, not a<br><span>template.</span>',
+            ];
+            if (in_array(($data['title_html'] ?? ''), $oldHeadings, true) || ($data['title_html'] ?? '') === '') {
+                $data['title_html'] = 'Our web development and SEO<br>services start with research,<br><span>not a template.</span>';
             }
             $titleMap = [
                 'Research first' => 'Research First',
