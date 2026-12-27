@@ -5,8 +5,13 @@
 <p class="admin-sub">Update this content. Use “Add item” for lists. Image fields have an upload button — Save to apply.</p>
 @if($section->key === 'site')
 <p class="admin-sub">SEO title, SEO description, social image, canonical URL, robots, and keywords on this screen are what the homepage sends to Google and social shares.</p>
+@elseif($section->key === 'hero')
+<p class="admin-sub">Background image stays as the fallback photo. Upload an MP4, WebM, or OGG in Video to play it behind the hero. Leave Video empty to keep the image only. Poster image is optional.</p>
 @elseif(in_array($section->key, ['tech', 'band'], true))
 <p class="admin-sub">Background image is the photo behind this section. Leave the path as-is to keep the current photo, or upload a replacement.</p>
+@endif
+@if($errors->any())
+<p class="admin-sub" style="color:#b42318">{{ $errors->first() }}</p>
 @endif
 
 <div class="admin-card">

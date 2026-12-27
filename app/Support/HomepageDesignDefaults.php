@@ -17,6 +17,9 @@ class HomepageDesignDefaults
             'hero' => [
                 'background_image' => 'media/home/kr-hero-bg.png',
                 'background_image_alt' => 'KodRank web development and SEO services',
+                'video_url' => '',
+                'video_poster' => '',
+                'video_alt' => 'KodRank web development and SEO services background video',
                 'title_html' => 'Web Development and<br class="hero-br">SEO Services That Make<br class="hero-br">Your Site<br class="hero-br"><span>Rank the Day it <br class="hero-br-desktop">Launches.</span>',
             ],
             'problem' => [
@@ -233,10 +236,6 @@ class HomepageDesignDefaults
      */
     public static function cleanupSection(string $key, array $data): array
     {
-        if ($key === 'hero') {
-            unset($data['video_alt'], $data['video_url'], $data['video_poster']);
-        }
-
         if ($key === 'get' && (($data['title_html'] ?? '') === 'What you actually get — no add-ons, no asterisks.' || ($data['title_html'] ?? '') === '')) {
             $data['title_html'] = 'What you actually get —<br>no add-ons, no<br>asterisks.';
         }

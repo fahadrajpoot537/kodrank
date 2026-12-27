@@ -113,6 +113,8 @@ class HomepageSeeder extends Seeder
                     'primary_cta_url' => '#contact',
                     'secondary_cta_text' => 'See how it works',
                     'secondary_cta_url' => '#process',
+                    'video_url' => '',
+                    'video_poster' => '',
                     'video_alt' => 'KodRank web development and SEO services background video',
                     'background_image' => 'media/home/kr-hero-bg.png',
                     'background_image_alt' => 'KodRank web development and SEO services',

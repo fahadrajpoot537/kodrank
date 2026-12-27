@@ -152,9 +152,6 @@
                   $html .= '<input type="hidden" name="'.e($nameBase).'" value="'.e(is_string($value) ? $value : '').'">';
                   continue;
               }
-              if (in_array($htmlKey, ['video_alt', 'video_url', 'video_poster'], true) && empty($data['video_url']) && ! empty($data['background_image'])) {
-                  continue;
-              }
               if (in_array($htmlKey, ['icon_image', 'icon_image_alt'], true) && trim((string) ($data['icon_image'] ?? '')) === '' && array_key_exists('art_image', $data)) {
                   continue;
               }
@@ -225,7 +222,7 @@
                       $html .= '<input type="text" name="'.e($nameBase).'" value="'.e($shown).'" placeholder="YouTube or Vimeo link, or leave blank and upload">';
                       $html .= '<label class="admin-hint" style="display:block;margin:8px 0 4px">Or upload a video</label>';
                       $html .= '<input type="file" name="'.e($uploadName).'" accept="video/mp4,video/webm,video/ogg,.mp4,.webm,.ogg,.ogv">';
-                      $html .= '<p class="admin-hint">MP4, WebM, or OGG. Upload replaces the link above after Save. Max 50MB. Poster image is the image field below.</p>';
+                      $html .= '<p class="admin-hint">MP4, WebM, or OGG. Upload replaces the link above after Save. Max 50MB. For the homepage hero, this plays as the background video. Poster image is optional.</p>';
                   } elseif ($isImage) {
                       $url = admin_image_public_url((string) $value);
                       $uploadName = admin_upload_input_name($nameBase);

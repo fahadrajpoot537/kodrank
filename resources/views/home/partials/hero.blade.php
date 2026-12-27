@@ -2,8 +2,32 @@
   $hero = $c['hero'] ?? [];
   $heroBg = home_media_url($hero['background_image'] ?? '', 'media/home/kr-hero-bg.png');
   $heroAlt = $hero['background_image_alt'] ?? ($c['site']['hero_image_alt'] ?? 'KodRank web development and SEO services');
+  $heroVideoRaw = trim((string) ($hero['video_url'] ?? ''));
+  $heroVideo = $heroVideoRaw !== '' ? home_media_url($heroVideoRaw) : '';
+  $heroVideoIsFile = $heroVideo !== '' && ! preg_match('~(youtube\.com|youtu\.be|vimeo\.com)~i', $heroVideo);
+  $heroPoster = home_media_url($hero['video_poster'] ?? '', $heroBg);
+  $heroVideoAlt = trim((string) ($hero['video_alt'] ?? '')) ?: $heroAlt;
+  $heroVideoType = 'video/mp4';
+  if (preg_match('~\.webm(\?.*)?$~i', $heroVideoRaw)) {
+      $heroVideoType = 'video/webm';
+  } elseif (preg_match('~\.(ogg|ogv)(\?.*)?$~i', $heroVideoRaw)) {
+      $heroVideoType = 'video/ogg';
+  }
+  $heroBgImage = $heroVideoIsFile ? $heroPoster : $heroBg;
+  $heroBgStyle = '';
+  if ($heroBgImage !== '') {
+      $heroBgStyle = $heroVideoIsFile
+          ? "background-image: url('{$heroBgImage}')"
+          : "background-image: linear-gradient(90deg, rgba(12,12,16,.97) 0%, rgba(12,12,16,.90) 36%, rgba(12,12,16,.48) 62%, rgba(12,12,16,.16) 100%), url('{$heroBgImage}')";
+  }
 @endphp
-<section class="hero-section" id="home" @if($heroBg !== '') style="background-image: linear-gradient(90deg, rgba(12,12,16,.97) 0%, rgba(12,12,16,.90) 36%, rgba(12,12,16,.48) 62%, rgba(12,12,16,.16) 100%), url('{{ $heroBg }}')" @endif aria-label="{{ $heroAlt }}">
+<section class="hero-section{{ $heroVideoIsFile ? ' has-hero-video' : '' }}" id="home" @if($heroBgStyle !== '') style="{{ $heroBgStyle }}" @endif aria-label="{{ $heroVideoIsFile ? $heroVideoAlt : $heroAlt }}">
+  @if($heroVideoIsFile)
+    <video class="hero-video" autoplay muted loop playsinline preload="metadata" @if($heroPoster !== '') poster="{{ $heroPoster }}" @endif aria-hidden="true">
+      <source src="{{ $heroVideo }}" type="{{ $heroVideoType }}">
+    </video>
+    <div class="hero-overlay" aria-hidden="true"></div>
+  @endif
   <div class="container">
     <div class="hero-content">
       <h1>
