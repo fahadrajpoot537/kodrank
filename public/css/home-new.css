@@ -3021,6 +3021,8 @@ body {
         align-items: start;
         position: relative;
         z-index: 1;
+        margin-left: 0;
+        margin-right: 0;
     }
 
     .problem-section .col-lg-6 {
